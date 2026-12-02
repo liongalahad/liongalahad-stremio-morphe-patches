@@ -1,5 +1,7 @@
 # Stremio for Android TV - Morphe Patches
 
+> This source now downloads the [combined Morphe bundle](https://github.com/liongalahad/morphe-patches/releases/tag/v1.1.0-beta.1) for NuvioTV and Stremio. New installs can [add the combined source directly](https://morphe.software/add-source?github=liongalahad/morphe-patches). Enable **Pre-release patches** for this bundle. If you added both original links, keep one source enabled to avoid duplicate patch choices.
+
 Public Morphe patch source for the official Stremio Android TV application. The three current source patches target only `com.stremio.one` `1.10.4`.
 
 This repository distributes patch code and `.mpp` bundles. It never distributes original, decoded, rebuilt, signed, patched, or otherwise modified Stremio APKs.
@@ -16,13 +18,13 @@ The suite adds a default-selected side-by-side identity, a local multi-account c
 ## Install in Morphe Manager
 
 1. Download and install [Morphe Manager](https://morphe.software/) on your phone or TV.
-2. Add `github.com/liongalahad/stremio-androidTV-morphe-patches` as a GitHub patch source. No GitHub PAT is required because the repository is public.
+2. [Add the combined source](https://morphe.software/add-source?github=liongalahad/morphe-patches) in Manager.
 3. Enable prerelease patches while the bundle remains on `dev`.
 4. Import the official Stremio Android TV 1.10.4 APK for the target ABI.
 5. Select the patches to apply. All three are enabled by default. `Side-by-side installation` produces package `com.stremio.morphe` with label `Stremio Morphe`; deselect it only when replacement-install behavior is intended.
 6. Save the patched APK locally, then sideload and install it on your TV. The default side-by-side output installs beside official Stremio. A replacement output cannot upgrade the official app in place because the patched APK has a different signature.
 
-Deep link: `https://morphe.software/add-source?github=liongalahad/stremio-androidTV-morphe-patches`
+[Add the combined source](https://morphe.software/add-source?github=liongalahad/morphe-patches)
 
 ## Local workflow
 
