@@ -269,3 +269,14 @@ Retested on 2026-08-22 with the native `.mpp` bundle applied by Morphe Desktop 1
 | Selecting the active account launches MainActivity and Home | Pass |
 | Patched account control renders in the Stremio side menu | Pass |
 | Fatal Android runtime exceptions after chooser and Home launch | 0 |
+
+## Stremio 1.13.1 port
+
+| Check | Result |
+| --- | --- |
+| Version-specific local diff applies to the original APK decoded with Apktool 3.0.3 | Pass |
+| Local 1.10.4 and 1.13.1 x86_64 APK rebuild, extension DEX injection and signing | Pass |
+| Android `.mpp` build and Morphe CLI application of Multi-account and Side-by-side to the original 1.13.1 x86_64 APK | Pass |
+| Renamed Stremio translation maps expose the 27 general dialog and utility keys in all 51 supported locales | Pass (static verification) |
+
+On an Android TV API 36 emulator the 1.13.1 side-by-side build opened the chooser, started QR login for a new account and returned to the chooser on Back. A separate 1.10.4 replacement test installation retained its two existing accounts through the 1.13.1 upgrade. The first account opened its installed addons, and the chooser switched from account A to B and back to A, verified through the active-slot receiver. Physical-TV testing and a new QR sign-in remain pending.

@@ -2,7 +2,7 @@
 
 > This source now downloads the [combined Morphe bundle](https://github.com/liongalahad/morphe-patches/releases/tag/v1.1.0-beta.1) for NuvioTV and Stremio. New installs can [add the combined source directly](https://morphe.software/add-source?github=liongalahad/morphe-patches). Enable **Pre-release patches** for this bundle. If you added both original links, keep one source enabled to avoid duplicate patch choices.
 
-Public Morphe patch source for the official Stremio Android TV application. The three current source patches target only `com.stremio.one` `1.10.4`.
+Public Morphe patch source for the official Stremio Android TV application. The three source patches target `com.stremio.one`. Version 1.10.4 is the existing target. Version 1.13.1 is available for local testing.
 
 This repository distributes patch code and `.mpp` bundles. It never distributes original, decoded, rebuilt, signed, patched, or otherwise modified Stremio APKs.
 
@@ -39,6 +39,16 @@ The local build requires Windows PowerShell, a JDK, and the Android SDK. Build t
 The script prints the generated `.mpp` path and SHA-256. Build output remains under ignored `patches/build/` paths and is never committed.
 
 The source paths can instead be supplied through `MORPHE_GRADLE_PLUGIN_SRC` and `MORPHE_PATCHER_SRC`. To resolve published Morphe dependencies, set `MORPHE_PACKAGES_TOKEN` to a GitHub token with `read:packages` scope and either set `GITHUB_ACTOR` to that token's account or authenticate GitHub CLI as that account.
+
+## Stremio 1.13.1 test builds
+
+The local builder checks the original APK against the SHA-256 for its release and ABI. For a Google TV Streamer, use the **ARM** download (`armeabi-v7a`). From PowerShell 7, run:
+
+```powershell
+.\scripts\build.ps1 -OriginalApk ".\com.stremio.one-1.13.1-102348577-armeabi-v7a.apk"
+```
+
+The signed side-by-side APK is written to `artifacts/`. Keep using the same local signing key when upgrading a previous Morphe test installation. Physical TV acceptance and authenticated addon-order persistence remain pending.
 
 ## Stremio 1.10.4 compatibility
 
