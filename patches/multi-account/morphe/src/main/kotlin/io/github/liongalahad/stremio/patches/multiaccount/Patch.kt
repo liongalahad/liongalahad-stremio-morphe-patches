@@ -238,12 +238,16 @@ private fun BytecodePatchContext.patchLatestMultiAccount() {
         val padding = instructions.indices.single { index -> instructions[index].calls("Lcs2;", "O") }
         val topAndBottom = instructions[padding - 3] as? NarrowLiteralInstruction
             ?: error("Stremio tab padding is no longer a literal")
-        val register = (topAndBottom as OneRegisterInstruction).registerA
+        val call = instructions[padding] as FiveRegisterInstruction
         check(topAndBottom.opcode == Opcode.CONST_HIGH16 && topAndBottom.narrowLiteral == 15f.toRawBits() &&
-            (instructions[padding] as FiveRegisterInstruction).registerE == register) {
+            (topAndBottom as OneRegisterInstruction).registerA == 3 &&
+            call.registerCount == 3 && call.registerC == 13 && call.registerD == 9 && call.registerE == 3) {
             "Unexpected Stremio tab padding instructions"
         }
-        replaceInstruction(padding - 3, "const/high16 v$register, 0x421c0000") // 39 dp
+        // Stremio centers the native tab column. A 116 dp inset difference
+        // moves it down 58 dp, leaving 7 dp between the account row and Search.
+        replaceInstruction(padding, "invoke-static {v13, v9, v14, v9, v3}, Lcs2;->Q(Lgm4;FFFF)Lgm4;")
+        addInstructions(padding, "const/high16 v14, 0x43030000") // 131 dp top inset, 15 dp bottom
     }
 }
 

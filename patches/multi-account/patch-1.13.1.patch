@@ -107,15 +107,16 @@ index 90dde2f..30a83b3 100644
      invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
  
 diff --git a/smali_classes3/ku4.smali b/smali_classes3/ku4.smali
-index 7742af8..b87c2d4 100644
 --- a/smali_classes3/ku4.smali
 +++ b/smali_classes3/ku4.smali
-@@ -4434,7 +4434,7 @@
-     .line 517
-     .line 518
-     .line 519
--    const/high16 v3, 0x41700000    # 15.0f
-+    const/high16 v3, 0x421c0000    # 39.0f
+@@ -4446,7 +4446,9 @@
  
-     .line 520
-     .line 521
+     .line 524
+     .line 525
+-    invoke-static {v13, v9, v3}, Lcs2;->O(Lgm4;FF)Lgm4;
++    const/high16 v14, 0x43030000    # 131.0f
++
++    invoke-static {v13, v9, v14, v9, v3}, Lcs2;->Q(Lgm4;FFFF)Lgm4;
+ 
+     .line 526
+     .line 527
